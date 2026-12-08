@@ -1,0 +1,45 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiSlate}{HTML}{334155}
+\begin{document}
+\begin{tikzpicture}[
+  >=Latex,
+  font=\normalsize,
+  bb/.style={draw=#1, fill=#1!9, rounded corners=2pt, line width=0.95pt, minimum height=11mm, minimum width=32mm, align=center, inner sep=5pt},
+  arr/.style={-{Latex[length=2.4mm]}, line width=0.95pt, color=oiSlate},
+  biarr/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, line width=0.95pt, color=oiBlue}
+]
+\node[font=\normalsize\bfseries, text=oiSlate] at (5.4, 2.55) {Positive-Weight Damped Pseudomodes \& Independent Reservoirs};
+
+\node[bb=oiBlue, minimum height=14mm] (s) at (0, 0) {Qubit $S$\\$\frac{\varepsilon}{2}\sigma_z + \frac{\Delta}{2}\sigma_x$};
+\coordinate (bus) at (2.25, 0);
+
+\node[bb=oiGreen] (a) at (4.9, 1.55) {Mode $a_1$ ($\Omega_1, w_1$)};
+\node[bb=oiGreen] (b) at (4.9, 0.00) {Mode $a_2$ ($\Omega_2, w_2$)};
+\node[font=\normalsize] at (4.9, -0.90) {$\vdots$};
+\node[bb=oiGreen] (c) at (4.9, -1.80) {Mode $a_M$ ($\Omega_M, w_M$)};
+
+\node[bb=oiOrange] (ra) at (9.6, 1.55) {Reservoir $\Gamma_1\mathcal{D}[a_1]$};
+\node[bb=oiOrange] (rb) at (9.6, 0.00) {Reservoir $\Gamma_2\mathcal{D}[a_2]$};
+\node[bb=oiOrange] (rc) at (9.6, -1.80) {Reservoir $\Gamma_M\mathcal{D}[a_M]$};
+
+\draw[line width=0.95pt, color=oiBlue] (s.east) -- (bus);
+\draw[biarr] (bus) |- (a.west);
+\draw[biarr] (bus) -- (b.west);
+\draw[biarr] (bus) |- (c.west);
+
+\draw[arr, dashed] (a.east) -- (ra.west);
+\draw[arr, dashed] (b.east) -- (rb.west);
+\draw[arr, dashed] (c.east) -- (rc.west);
+
+\node[draw=oiSlate!55, fill=oiBlue!5, rounded corners=2pt, line width=0.7pt, inner sep=4pt, font=\small, align=center] at (0, -1.80)
+{Fock cutoff $n_{\mathrm{cut}}$\\Hilbert dim $d_M = n_{\mathrm{cut}}^M$};
+\end{tikzpicture}
+\end{document}

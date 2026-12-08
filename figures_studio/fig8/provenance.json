@@ -1,0 +1,28 @@
+{
+  "stem": "fig8",
+  "preset": "springer_snjnl",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:28:29.450488+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig8.pdf",
+      "sha256": "fba52ad9a87d5878ade993b4944c56a36caf1de2c3d99499ff1bb644c8fe5d2e"
+    },
+    "svg": {
+      "file": "fig8.svg",
+      "sha256": "026fcf1c0b3ffc26e8368e2c252688926cfe6d9f3f542141be300a662fcea2f3"
+    },
+    "png": {
+      "file": "fig8.png",
+      "sha256": "b0a67a542a82087b129a66df5bde155636f47024eeaacb3cd061bf877181002b"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "pseudomode.json",
+      "sha256": "58ce300b5d00d06a6bf7fbfcbce517e5668104e06447cd8754138f7e9906e61a"
+    }
+  ],
+  "notes": ""
+}
