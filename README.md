@@ -1,8 +1,8 @@
-# Memory Complexity of Non-Markovian Quantum Dynamics
+# Hankel Memory Bounds and Finite-Mode Obstructions for Non-Markovian Quantum Dynamics
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility archive for block Hankel spectral memory bounds, ERA and CPTP memory embeddings, and positive-weight damped pseudomode obstructions.
+Reproducibility scripts, CPU verification datasets, and Q1 figure pipelines for non-Markovian memory bounds.
 
 ## Repository Structure
 

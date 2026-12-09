@@ -1,16 +1,13 @@
 {
-  "title": "Memory Complexity of Non-Markovian Quantum Dynamics: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility archive for block Hankel spectral memory bounds, ERA and CPTP memory embeddings, and positive-weight damped pseudomode obstructions.",
+  "title": "Hankel Memory Bounds and Finite-Mode Obstructions for Non-Markovian Quantum Dynamics: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility scripts, CPU verification datasets, and Q1 figure pipelines for non-Markovian memory bounds.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "non-markovian",
-    "open-quantum-systems",
-    "cptp-maps",
-    "hankel-bounds",
-    "pseudomodes"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {
