@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -25,7 +25,6 @@ ax1.set_xlim(lims); ax1.set_ylim(lims)
 ax1.set_xscale("log"); ax1.set_yscale("log")
 ax1.set_xlabel("Reference comparator error")
 ax1.set_ylabel("Alternative realization error")
-ax1.legend(frameon=False, loc="upper left", fontsize=8.8)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -39,9 +38,9 @@ for j, dat in enumerate(vals):
 ax2.set_yscale("log")
 ax2.set_xticks(range(3), lbs)
 ax2.set_ylabel("Trace-distance error (12 baths)")
-ax2.legend(frameon=False, loc="upper left", fontsize=9.0)
 style_axes(ax2, grid="both")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig7", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "persystem.json"], preset="springer_snjnl", dpi=600)

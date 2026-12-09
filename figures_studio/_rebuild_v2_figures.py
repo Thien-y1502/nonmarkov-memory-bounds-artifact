@@ -158,7 +158,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\_SHARED_Q1_STUDIO_V2")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\21_J24_NonMarkov_Memory_Bounds\\experiments\\results")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -193,7 +193,6 @@ ax1.set_yscale("log")
 ax1.set_ylim(1e-10, 1e4)
 ax1.set_xlabel("Singular-value index $j$")
 ax1.set_ylabel("Singular value of $H_{50}$")
-ax1.legend(frameon=False, loc="upper right", fontsize=8.5)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -205,7 +204,6 @@ ax2.set_xticks(x, [f"{v:g}" for v in ct.index])
 ax2.set_xlabel(r"Tolerance $\delta$")
 ax2.set_ylabel("Parameter sets (of 144)")
 ax2.set_ylim(0, 158)
-ax2.legend(frameon=False, loc="center right", fontsize=9.0)
 style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -220,6 +218,7 @@ cb.set_label(r"Mean $d_{\mathrm{LB}}$")
 ax3.text(0.02, 1.05, "(c)", transform=ax3.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.77)
 export_figure(fig, OUT_DIR, "fig4", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "hankel.csv"], preset="springer_snjnl", dpi=600)
 ''',
     "fig5": COMMON_HEADER + r'''
@@ -241,7 +240,6 @@ ax1.set_ylim(1e-9, 1.0)
 ax1.set_xlabel(r"Memory index $d_M$")
 ax1.set_ylabel("Mean trace-norm deviation")
 ax1.set_title("10th to 90th percentiles and median")
-ax1.legend(frameon=False, loc="upper right", fontsize=9.0)
 
 ax2.set_yscale("log")
 ax2.set_ylim(1e-10, 1e33)
@@ -256,6 +254,7 @@ for a, lbl in [(ax1, "(a)"), (ax2, "(b)")]:
     a.text(0.02, 1.05, lbl, transform=a.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=2, y=0.99, top_margin=0.77)
 export_figure(fig, OUT_DIR, "fig5", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "era.csv"], preset="springer_snjnl", dpi=600)
 ''',
     "fig6": COMMON_HEADER + r'''
@@ -270,7 +269,6 @@ ax1.plot(med.index, med.values, "o-", lw=2.0, ms=6.0, color=OI["blue"], label="A
 ax1.set_ylabel("Mean trace distance")
 ax1.set_xlabel(r"Memory register dimension $d_M$")
 ax1.set_xticks([1, 2, 3, 4])
-ax1.legend(frameon=False, loc="upper right", fontsize=9.0)
 style_axes(ax1, grid="major")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -286,11 +284,11 @@ ax2.axhline(1.0, color=OI["grey"], ls="--", lw=1.2, label="Parity ($1.0$)")
 ax2.set_ylabel(r"Error ratio relative to $d_M=2$")
 ax2.set_xticks([1, 3, 4])
 ax2.set_xlabel(r"Memory register dimension $d_M$")
-ax2.legend(frameon=False, loc="upper right", fontsize=9.0)
 style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig6", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "learned.csv"], preset="springer_snjnl", dpi=600)
 ''',
     "fig7": COMMON_HEADER + r'''
@@ -306,7 +304,6 @@ ax1.set_xlim(lims); ax1.set_ylim(lims)
 ax1.set_xscale("log"); ax1.set_yscale("log")
 ax1.set_xlabel("Reference comparator error")
 ax1.set_ylabel("Alternative realization error")
-ax1.legend(frameon=False, loc="upper left", fontsize=8.8)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -320,11 +317,11 @@ for j, dat in enumerate(vals):
 ax2.set_yscale("log")
 ax2.set_xticks(range(3), lbs)
 ax2.set_ylabel("Trace-distance error (12 baths)")
-ax2.legend(frameon=False, loc="upper left", fontsize=9.0)
 style_axes(ax2, grid="both")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig7", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "persystem.json"], preset="springer_snjnl", dpi=600)
 ''',
     "fig8": COMMON_HEADER + r'''
@@ -340,7 +337,6 @@ high = max(pr.max(), pmv.max()) * 2.2
 ax1.plot([low, high], [low, high], "--", color=OI["grey"], lw=1.2)
 ax1.set(xlim=(low, high), ylim=(low, high), xscale="log", yscale="log",
         xlabel=r"Learned ($W=8,d_M=2$) mean error", ylabel="Best tested pseudomode error")
-ax1.legend(frameon=False, loc="upper left", fontsize=8.8)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -356,6 +352,7 @@ style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=2, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig8", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "pseudomode.json"], preset="springer_snjnl", dpi=600)
 ''',
     "fig9": COMMON_HEADER + r'''
@@ -371,7 +368,6 @@ for m in m_vals:
 lim = [min(ob.floor.min(), ob.measured.min()) * 0.75, max(ob.floor.max(), ob.measured.max()) * 1.25]
 ax1.plot(lim, lim, ls="--", color=OI["grey"], lw=1.2, label="Analytic floor")
 ax1.set(xlim=lim, ylim=lim, xlabel="Analytic integral lower bound", ylabel="Measured correlation mismatch")
-ax1.legend(frameon=False, loc="upper left", fontsize=8.8, ncol=2)
 style_axes(ax1, grid="major")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -381,6 +377,7 @@ style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=5, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig9", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "obstruction.csv"], preset="springer_snjnl", dpi=600)
 ''',
 }

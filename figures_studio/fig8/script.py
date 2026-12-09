@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -25,7 +25,6 @@ high = max(pr.max(), pmv.max()) * 2.2
 ax1.plot([low, high], [low, high], "--", color=OI["grey"], lw=1.2)
 ax1.set(xlim=(low, high), ylim=(low, high), xscale="log", yscale="log",
         xlabel=r"Learned ($W=8,d_M=2$) mean error", ylabel="Best tested pseudomode error")
-ax1.legend(frameon=False, loc="upper left", fontsize=8.8)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -41,4 +40,5 @@ style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=2, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig8", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "pseudomode.json"], preset="springer_snjnl", dpi=600)

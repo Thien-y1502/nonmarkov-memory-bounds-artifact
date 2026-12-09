@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -24,7 +24,6 @@ ax1.plot(med.index, med.values, "o-", lw=2.0, ms=6.0, color=OI["blue"], label="A
 ax1.set_ylabel("Mean trace distance")
 ax1.set_xlabel(r"Memory register dimension $d_M$")
 ax1.set_xticks([1, 2, 3, 4])
-ax1.legend(frameon=False, loc="upper right", fontsize=9.0)
 style_axes(ax1, grid="major")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -40,9 +39,9 @@ ax2.axhline(1.0, color=OI["grey"], ls="--", lw=1.2, label="Parity ($1.0$)")
 ax2.set_ylabel(r"Error ratio relative to $d_M=2$")
 ax2.set_xticks([1, 3, 4])
 ax2.set_xlabel(r"Memory register dimension $d_M$")
-ax2.legend(frameon=False, loc="upper right", fontsize=9.0)
 style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.81)
 export_figure(fig, OUT_DIR, "fig6", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "learned.csv"], preset="springer_snjnl", dpi=600)

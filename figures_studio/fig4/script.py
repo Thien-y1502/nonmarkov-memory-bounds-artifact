@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -37,7 +37,6 @@ ax1.set_yscale("log")
 ax1.set_ylim(1e-10, 1e4)
 ax1.set_xlabel("Singular-value index $j$")
 ax1.set_ylabel("Singular value of $H_{50}$")
-ax1.legend(frameon=False, loc="upper right", fontsize=8.5)
 style_axes(ax1, grid="both")
 ax1.text(0.02, 1.05, "(a)", transform=ax1.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -49,7 +48,6 @@ ax2.set_xticks(x, [f"{v:g}" for v in ct.index])
 ax2.set_xlabel(r"Tolerance $\delta$")
 ax2.set_ylabel("Parameter sets (of 144)")
 ax2.set_ylim(0, 158)
-ax2.legend(frameon=False, loc="center right", fontsize=9.0)
 style_axes(ax2, grid="major")
 ax2.text(0.02, 1.05, "(b)", transform=ax2.transAxes, fontweight="bold", fontsize=10.5)
 
@@ -64,4 +62,5 @@ cb.set_label(r"Mean $d_{\mathrm{LB}}$")
 ax3.text(0.02, 1.05, "(c)", transform=ax3.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=3, y=0.98, top_margin=0.77)
 export_figure(fig, OUT_DIR, "fig4", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "hankel.csv"], preset="springer_snjnl", dpi=600)

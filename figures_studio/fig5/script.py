@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_DIR = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_DIR = pathlib.Path(__file__).resolve().parent
@@ -31,7 +31,6 @@ ax1.set_ylim(1e-9, 1.0)
 ax1.set_xlabel(r"Memory index $d_M$")
 ax1.set_ylabel("Mean trace-norm deviation")
 ax1.set_title("10th to 90th percentiles and median")
-ax1.legend(frameon=False, loc="upper right", fontsize=9.0)
 
 ax2.set_yscale("log")
 ax2.set_ylim(1e-10, 1e33)
@@ -46,4 +45,5 @@ for a, lbl in [(ax1, "(a)"), (ax2, "(b)")]:
     a.text(0.02, 1.05, lbl, transform=a.transAxes, fontweight="bold", fontsize=10.5)
 
 fig.tight_layout()
+place_top_legend(fig, ncol=2, y=0.99, top_margin=0.77)
 export_figure(fig, OUT_DIR, "fig5", overleaf_pdf=OVERLEAF_PDF, source_csvs=[DATA_DIR / "era.csv"], preset="springer_snjnl", dpi=600)
