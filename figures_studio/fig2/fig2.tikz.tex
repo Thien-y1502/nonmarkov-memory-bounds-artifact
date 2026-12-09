@@ -13,15 +13,15 @@
 \begin{tikzpicture}[
   >=Latex,
   font=\normalsize,
-  bx/.style={draw=#1, fill=#1!9, rounded corners=2pt, line width=0.95pt, minimum height=13mm, minimum width=36mm, align=center, inner sep=6pt},
+  bx/.style={draw=#1, fill=#1!9, rounded corners=2pt, line width=0.95pt, minimum height=12mm, minimum width=34mm, align=center, inner sep=5pt},
   arr/.style={-{Latex[length=2.4mm]}, line width=0.95pt, color=oiSlate}
 ]
 \node[bx=oiBlue] (a) at (0, 0) {Superoperator Sequence\\$S_0, S_1, \ldots, S_{2n-2} \in \mathbb{C}^{4\times 4}$};
-\node[bx=oiGreen] (b) at (6.5, 0) {Block Hankel Matrix\\$H_n = [S_{i+j}] \in \mathbb{C}^{4n\times 4n}$};
-\node[bx=oiOrange] (c) at (14.2, 0) {Singular Spectrum\\$\sigma_j(H_n) > n\delta$ cutoff};
+\node[bx=oiGreen] (b) at (5.3, 0) {Block Hankel Matrix\\$H_n = [S_{i+j}] \in \mathbb{C}^{4n\times 4n}$};
+\node[bx=oiOrange] (c) at (10.7, 0) {Singular Spectrum\\$\sigma_j(H_n) > n\delta$ cutoff};
 
-\node[bx=oiBlue] (d) at (6.5, -2.65) {Time-Homogeneous Factor\\$\widehat{S}_k = P E^k J,\; \widehat{H}_n = \mathcal{O}_n\mathcal{C}_n$};
-\node[bx=oiPurple] (e) at (14.2, -2.65) {Lower Witness Bound\\$r_\delta(H_n) \le 4d_M^2 \;\Rightarrow\; d_{\mathrm{LB}} = \lceil\sqrt{r_\delta}/2\rceil$};
+\node[bx=oiBlue] (d) at (5.3, -2.55) {Time-Homogeneous Factor\\$\widehat{S}_k = P E^k J,\; \widehat{H}_n = \mathcal{O}_n\mathcal{C}_n$};
+\node[bx=oiPurple] (e) at (10.7, -2.55) {Lower Witness Bound\\$r_\delta(H_n) \le 4d_M^2 \;\Rightarrow\; d_{\mathrm{LB}} = \lceil\sqrt{r_\delta}/2\rceil$};
 
 \draw[arr] (a.east) -- (b.west);
 \draw[arr] (b.east) -- (c.west);

@@ -19,19 +19,22 @@
   biarr/.style={{Latex[length=2.3mm]}-{Latex[length=2.3mm]}, line width=0.95pt, color=oiSlate}
 ]
 \node[hdr] (h1) at (3.7, 1.55) {Microscopic Open-System Trajectory};
-\node[box=oiBlue, minimum width=30mm] (sys1) at (0, 0) {Qubit $S$\\$\mathbb{C}^2$};
-\node[box=oiOrange, minimum width=46mm] (bath) at (7.4, 0) {Bosonic Bath $B$\\Spectral kernel $C(t),\, J(\omega)$};
+\node[box=oiBlue, minimum width=44mm] (sys1) at (0, 0) {Qubit $S$\\$\mathbb{C}^2$};
+\node[box=oiOrange, minimum width=44mm] (bath) at (7.4, 0) {Bosonic Bath $B$\\Spectral kernel $C(t),\, J(\omega)$};
 \draw[biarr, color=oiVerm] (sys1.east) -- node[above=3pt, font=\small, text=black] {$\sigma_z \otimes B$} (bath.west);
 
 \node[hdr] (h2) at (3.7, -2.75) {Time-Homogeneous CPTP Memory Embedding};
-\node[box=oiBlue, minimum width=30mm] (sys2) at (0, -4.35) {Qubit $S$\\$\mathbb{C}^2$};
-\node[box=oiGreen, minimum width=46mm] (mem) at (7.4, -4.35) {Auxiliary Register $M$\\$\mathbb{C}^{d_M}$ (Liouville dim $4d_M^2$)};
-\draw[biarr, color=oiBlue] (sys2.east) -- node[above=3pt, font=\small, align=center, text=black] {Joint CPTP\\$\mathcal{E}$ on $S\!\otimes\!M$} (mem.west);
+\node[box=oiBlue, minimum width=44mm] (sys2) at (0, -4.35) {Qubit $S$\\$\mathbb{C}^2$};
+\node[box=oiGreen, minimum width=44mm] (mem) at (7.4, -4.35) {Auxiliary Register $M$\\$\mathbb{C}^{d_M}$ (Liouville dim $4d_M^2$)};
+\draw[biarr, color=oiBlue] (sys2.east) -- node[above=3pt, font=\small, text=black] {Joint CPTP $\mathcal{E}$} node[below=3pt, font=\small, text=black] {on $S \otimes M$} (mem.west);
 
 \draw[arr, dashed] (3.7, -0.78) -- node[right=5pt, font=\small, align=left, text=black] {Reduced maps $\Phi_{t_k}$\\on $t_k = k\Delta t$} (3.7, -2.30);
 
-\node[draw=oiGreen!70!black, fill=oiGreen!5, rounded corners=2pt, line width=0.75pt, inner sep=5pt, font=\small, text=black] (eqnote) at (3.7, -5.85)
+\coordinate (trace_join) at (3.7, -5.32);
+\draw[line width=0.95pt, color=oiSlate] (sys2.south) |- (trace_join);
+\draw[line width=0.95pt, color=oiSlate] (mem.south) |- (trace_join);
+\node[draw=oiGreen!70!black, fill=oiGreen!5, rounded corners=2pt, line width=0.75pt, inner sep=5pt, font=\small, text=black] (eqnote) at (3.7, -6.28)
 {$\widehat{\rho}_k = \operatorname{Tr}_M\!\bigl[\mathcal{E}^k(\rho_0 \otimes \tau_M)\bigr], \quad d_M \ge \lceil\sqrt{r_\delta}/2\rceil$};
-\draw[arr] (3.7, -5.10) -- (eqnote.north);
+\draw[arr] (trace_join) -- (eqnote.north);
 \end{tikzpicture}
 \end{document}

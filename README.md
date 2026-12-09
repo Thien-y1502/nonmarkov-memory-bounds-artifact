@@ -1,8 +1,8 @@
-# Hankel Memory Bounds and Finite-Mode Obstructions for Non-Markovian Quantum Dynamics
+# Memory Bounds for Non-Markovian Quantum Dynamics
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility scripts, CPU verification datasets, and Q1 figure pipelines for non-Markovian memory bounds.
+Reproducibility code, benchmark CSV/NPZ outputs, and vector figures for non-Markovian memory bounds.
 
 ## Repository Structure
 
